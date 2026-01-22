@@ -10,8 +10,9 @@ return (
 
 
 <View style={styles.container}>
-    <Text style={styles.mainTitle} >หน้าแรก</Text>
-    <Button title="ไปหน้า 2" onPress={() => router.navigate('/square')} />
+    <Text style={{fontWeight:"800" , fontSize:20 , color:"#00FF7F"}}>Home</Text>
+    <Text style={{marginBottom:5 , color:"#00FA9A"}}>Welcome to Hazbin calculate</Text>
+    <Button   title="Next page" onPress={() => router.navigate('/square')} />
 
 </View>
 
@@ -25,7 +26,7 @@ return (
 const styles = StyleSheet.create({
     container:{
         flex:1,
-        backgroundColor:"white",
+        backgroundColor:"#FFF5EE",
         justifyContent:"center",
         alignItems:"center"
     },

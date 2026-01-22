@@ -5,21 +5,49 @@ import { useState } from "react";
 
 export default function square(){
     const router = useRouter()
+    const [width, setWidth] = useState("")
+    const [length, setLength] = useState("")
+    const [area, setArea] = useState(0)
 
-    const [width,setWidth] = useState(0)
-    const [lenght,setLenght] = useState(0)
-    const [area,setArea] = useState(0)
+    function calSquare() {
+  const w = Number(width)
+  const l = Number(length)
+
+  if (isNaN(w) || isNaN(l)) {
+    setArea(0)
+    return
+  }
+
+  setArea(w * l)
+}
 return (
 
 
 <View style={styles.container}>
-    <Text style={styles.mainTitle} >คำนวณพื้นที่สี่เหลี่ยม</Text>
-    <Button title="กลับไปหน้าแรก" onPress={() => router.navigate('/')}  />
-        
+    
+    <Text style={{fontWeight:"800" , fontSize:20 , color:"#A52A2A"}}>คำนวณพื้นที่สี่เหลี่ยม</Text>
+     <Button title="Return to home" onPress={() => router.navigate('/')}  />
 
-        <TextInput style={styles.textInput} placeholder="กรอกความกว้าง" value={width.toString()} onChangeText={(w) => setWidth(Number(w))} />
-        <TextInput style={styles.textInput} placeholder="กรอกความยาว" />
-        <Button title="คำนวณ" />
+    <Button title="Next page" onPress={() => router.navigate('/calculate')}  />
+        
+        <Text style={{fontWeight:"500" , color:"#B22222"}}> กว้าง  {width} ซม. ยาว {length} ซม. พื้นที่คือ {area} ตร.ซม.</Text>
+
+        <TextInput
+  style={styles.textInput}
+  placeholder="กรอกความกว้าง"
+  keyboardType="decimal-pad"
+  value={width}
+  onChangeText={setWidth}
+/>
+
+<TextInput
+  style={styles.textInput}
+  placeholder="กรอกความยาว"
+  keyboardType="decimal-pad"
+  value={length}
+  onChangeText={setLength}
+/>
+        <Button title="คำนวณ" onPress={() => calSquare()} />
 </View>
 
 
@@ -32,20 +60,21 @@ return (
 const styles = StyleSheet.create({
     container:{
         flex:1,
-        backgroundColor:"white",
+        backgroundColor:"#FFE4E1",
         justifyContent:"center",
         alignItems:"center",
         gap: 20
     },
     mainTitle:{
         fontSize:20,
-        fontWeight:"700"
+        fontWeight:"800"
 
     },
     textInput:{
         borderWidth: 1,
         width:"80%",
-        borderColor:"blue"
+        borderColor:"#CD5C5C"
+        
     }
 
 })
